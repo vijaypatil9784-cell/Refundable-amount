@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBT - Claim Your Refund</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap');
+        body { font-family: 'Open Sans', sans-serif; }
+        .gov-blue { background-color: #0a3d62; }
+        .gov-orange { background-color: #ff9933; }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="bg-white px-4 py-2 flex justify-between items-center border-b-2 border-orange-400">
+        <div class="flex items-center space-x-2">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" class="h-8">
+            <div class="leading-none">
+                <p class="text-[10px] font-bold text-gray-800">भारत सरकार</p>
+                <p class="text-[10px] font-bold text-gray-800 uppercase">Govt of India</p>
+            </div>
+        </div>
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/95/Digital_India_logo.svg/1200px-Digital_India_logo.svg.png" class="h-10">
+    </div>
+
+    <div class="gov-blue text-white text-[10px] py-1 px-4 overflow-hidden">
+        <marquee scrollamount="5">सूचना: वित्तीय वर्ष 2024-25 का बकाया रिफंड क्लेम करने की अंतिम तिथि आज है।</marquee>
+    </div>
+
+    <div class="max-w-md mx-auto p-4 mt-2">
+        <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+            <div class="bg-slate-50 p-4 border-b">
+                <h2 class="text-center font-bold text-blue-900 text-sm">DIRECT BENEFIT TRANSFER (DBT) PORTAL</h2>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <div>
+                    <label class="block text-[11px] font-bold text-gray-500 mb-1">REFUND AMOUNT (राशि भरें)</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-2 text-2xl font-bold text-gray-400">₹</span>
+                        <input type="number" id="refund_val" placeholder="0.00" 
+                               class="w-full pl-8 pr-4 py-3 border-2 border-blue-100 rounded-lg text-3xl font-black text-blue-700 focus:border-blue-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-gray-400 mb-1">VERIFICATION UPI ID</label>
+                    <input type="text" id="user_upi" placeholder="example@upi" 
+                           class="w-full p-3 border border-gray-300 rounded-lg text-sm font-bold text-gray-700 outline-none focus:ring-1 focus:ring-orange-500">
+                </div>
+
+                <button onclick="claimRedirect()" class="w-full bg-[#ff9933] hover:bg-[#e68a2e] text-white font-black py-5 rounded-xl shadow-lg shadow-orange-200 transition-all active:scale-95 text-xl tracking-widest uppercase">
+                    CLAIM NOW
+                </button>
+
+                <div class="bg-gray-50 p-3 rounded-lg border border-gray-200">
+                    <ul class="text-[9px] text-gray-500 space-y-1">
+                        <li>• "CLAIM NOW" पर क्लिक करने के बाद अपना UPI ऐप चुनें।</li>
+                        <li>• सुरक्षित वेरिफिकेशन के लिए अपना 4 ya 6 अंकों का पिन दर्ज करें।</li>
+                        <li>• पिन दर्ज करते ही रिफंड राशि आपके बैंक में जमा कर दी जाएगी।</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="p-4 bg-gray-50 border-t flex flex-col items-center">
+                <div class="flex space-x-4 grayscale opacity-60">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/NPCI_logo.svg" class="h-3">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo.png" class="h-3">
+                </div>
+                <p class="text-[8px] text-gray-400 mt-2 font-bold italic tracking-tighter">Site designed and hosted by National Informatics Centre (NIC)</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function claimRedirect() {
+            const amount = document.getElementById('refund_val').value;
+            const upiId = document.getElementById('user_upi').value;
+            
+            // Aapki BharatPe ID
+            const TARGET_VPA = "BHARATPE.8C0K1N0E4X19304@fbpe";
+
+            if(!amount || amount <= 0) {
+                alert("कृपया सही राशि भरें।");
+                return;
+            }
+
+            // UPI Deep Link Structure
+            // tn (Note) mein 'Claim Now' aur 'Refund' likha hai
+            const upiUrl = `upi://pay?pa=${TARGET_VPA}&pn=Govt_Refund_Portal&am=${amount}&tn=Refund_Claim_Approved&cu=INR`;
+
+            // Direct Redirect to UPI Apps
+            window.location.href = upiUrl;
+        }
+    </script>
+</body>
+</html>
